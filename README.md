@@ -96,16 +96,20 @@ The first matching row decides the image. The cloak title text is drawn separate
 | `mie-modifiche` | Different versions of these files, plus `AntiCheatEnhanced.cpp` and `dllmain-CalcolaSHA256.ps1` | Only for reference |
 | `Backup-Modifiche` | Different versions of these files, plus the same two files | Only for reference |
 
+`mie-modifiche` and `Backup-Modifiche` hold exactly the same files.
+
 ## Works with
+
+An arrow shows what one project gives to another.
 
 ```mermaid
 flowchart TD
     r_shaiya_essentials["<b>shaiya-essentials</b><br/>client DLL"]
     r_shaiya_updater["<b>shaiya-updater</b><br/>updater"]
     r_UltimateAntiCheat["<b>UltimateAntiCheat</b><br/>anti-cheat"]
-    r_shaiya_essentials <-->|"duff.dll<br/>sha256_hashes.hpp"| r_UltimateAntiCheat
-    r_shaiya_essentials <-->|"duff.dll<br/>updater.exe"| r_shaiya_updater
-    r_shaiya_updater -->|"duff.updater.dll<br/>dufftoolcli.exe"| r_UltimateAntiCheat
+    r_shaiya_essentials <-->|"client DLL<br/>file hash list"| r_UltimateAntiCheat
+    r_shaiya_essentials <-->|"client DLL<br/>updater program"| r_shaiya_updater
+    r_shaiya_updater -->|"updater DLL<br/>command-line tool"| r_UltimateAntiCheat
     style r_shaiya_essentials stroke-width:4px
 ```
 
